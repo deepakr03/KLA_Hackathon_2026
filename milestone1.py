@@ -59,14 +59,32 @@ def main():
             print(c1[0],c2[0],c3[1],c4[1])
 
             print(hex3[0],hex4[1],hex1[1],hex2[1])
+
+            print("corners:",c1,c2,c3,c4)
+            print("Hexes:",hex3,hex4,hex1,hex2)
+
+            rect_w=c2[0]-c1[0]
+            rect_h=c3[1]-c1[0]
+            hex_w=hex2[0]
+            hex_h=hex2[1]
+
+            n=1
+            while ( rect_w>hex_w and rect_h>hex_h ):
+                n+=1
+                hex_h+=hex_h
+                hex_w+=hex_w
+            print("n:",n)
+
             if not(c1[0]<=hex3[0] and c2[0]<=hex4[0] and c3[1]<=hex1[1] and c4[1]<=hex2[1]):
                 h=find_center(hex1,hex2,hex3,hex4,hex5,hex6,care[2],care[3])
                 final_hex.append(h)
 
-
         print(final_hex)
-        print("Care areas width and h :",care[2],care[3])
-        break
+        # print("Care areas width and h :",care[2],care[3])
+
+        with open("output.json","w") as f:
+            json.dump(final_hex,f,indent=2)
+        # break
 
 if __name__=="__main__":
     main()
